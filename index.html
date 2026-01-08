@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy.com - Handmade & Vintage Goods</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7f2;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-container img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: #f1641e;
+        }
+        
+        .search-bar {
+            display: flex;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 24px 0 0 24px;
+            font-size: 14px;
+        }
+        
+        .search-bar button {
+            background-color: #f1641e;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 24px 24px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .user-actions i {
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f1641e;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        nav {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        nav li {
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        
+        nav li:hover {
+            background-color: rgba(241, 100, 30, 0.1);
+            cursor: pointer;
+            color: #f1641e;
+        }
+        
+        /* Banner */
+        .banner {
+            background: linear-gradient(to right, #ffdfc8, #ffe8e8);
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .video-container {
+            margin: 30px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 25px;
+            font-size: 28px;
+            color: #222;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #f1641e;
+            margin: 10px auto;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .category-card h3 {
+            padding: 15px;
+            font-size: 16px;
+            text-align: center;
+            color: #333;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #222;
+        }
+        
+        .product-price {
+            color: #f1641e;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* Featured Deals */
+        .featured-deals {
+            background: linear-gradient(to right, #fff5eb, #ffe8e8);
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        
+        .deal-items {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        
+        .deal-card {
+            flex: 0 0 auto;
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2d2d2d;
+            color: #fff;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: #f1641e;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #f1641e;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-top {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                margin-top: 15px;
+                max-width: 100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .user-actions {
+                gap: 10px;
+            }
+            
+            nav ul {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-container img {
+                height: 35px;
+            }
+            
+            .logo-text {
+                font-size: 18px;
+            }
+            
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .product-card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <img src="https://i.pinimg.com/736x/a5/37/49/a537491bb6182e590f1de4a6ed760ebb.jpg" alt="Etsy Logo">
+                    <div class="logo-text">Etsy</div>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for anything...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="user-actions">
+                    <i class="far fa-user" title="Account"></i>
+                    <i class="far fa-heart" title="Favorites"></i>
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart" title="Cart"></i>
+                        <span class="cart-count">3</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li>Gifts</li>
+                    <li>Valentine's Day</li>
+                    <li>Home Favorites</li>
+                    <li>Fashion Finds</li>
+                    <li>Jewelry</li>
+                    <li>Wedding</li>
+                    <li>Home Decor</li>
+                    <li>Art & Collectibles</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Banner -->
+        <div class="banner">
+            <i class="fas fa-gift"></i> FREE shipping on orders over $35! &nbsp;&nbsp;&nbsp; 
+            <i class="fas fa-star"></i> Discover unique handmade items &nbsp;&nbsp;&nbsp;
+            <i class="fas fa-heart"></i> Support independent creators
+        </div>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Welcome to Etsy.com</h1>
+            <p>Find unique handmade, vintage, and custom goods that tell a story. From personalized gifts to home decor, discover items you won't find anywhere else.</p>
+            
+            <div class="video-container">
+                <video controls autoplay muted width="100%" poster="https://i.pinimg.com/736x/4f/ed/c8/4fedc8c64765f23c2f539f917fe42a5d.jpg">
+                    <source src="./VIdeos/Ad video for Supermarket.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+        
+        <!-- Categories Section -->
+        <h2 class="section-title">Discover Gifts for Every Occasion 🎁</h2>
+        
+        <div class="categories-grid">
+            <div class="category-card">
+                <a href="#">
+                    <img src="https://i.pinimg.com/736x/2d/ea/ff/2deaff5516014c418207acb6bae3bb8a.jpg" alt="Housewarming Gifts">
+                    <h3>Housewarming Gifts</h3>
+                </a>
+            </div>
+            
+            <div class="category-card">
+                <a href="#">
+                    <img src="https://i.pinimg.com/736x/31/04/68/310468b4f9eccb3192e7b1c77c39a877.jpg" alt="Baby Gifts">
+                    <h3>Baby Gifts</h3>
+                </a>
+            </div>
+            
+            <div class="category-card">
+                <a href="#">
+                    <img src="https://i.pinimg.com/736x/ee/07/f2/ee07f2fb0f1c3fb606a2f7dcd0ba0e4a.jpg" alt="Personalized Decor">
+                    <h3>Personalized Decor</h3>
+                </a>
+            </div>
+            
+            <div class="category-card">
+                <a href="#">
+                    <img src="https://i.pinimg.com/736x/c2/3c/1a/c23c1ab2c94d7ed6bfa1cfc06e22121a.jpg" alt="Engagement Gifts">
+                    <h3>Engagement Gifts</h3>
+                </a>
+            </div>
+            
+            <div class="category-card">
+                <a href="#">
+                    <img src="https://i.pinimg.com/736x/d8/09/e3/d809e3936ab522f614fcbd9ab49adf51.jpg" alt="Gifts for Him">
+                    <h3>Gifts for Him</h3>
+                </a>
+            </div>
+            
+            <div class="category-card">
+                <a href="#">
+                    <img src="https://i.pinimg.com/736x/44/cf/2e/44cf2ee1f4b6aba4a6ec3a337fe39573.jpg" alt="Valentine's Day">
+                    <h3>Valentine's Day</h3>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Popular Products -->
+        <h2 class="section-title">Popular Gifts Right Now</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <a href="./Cart.html">
+                    <img src="https://i.pinimg.com/736x/63/b2/cf/63b2cf88123cd65dfc4b566e6649cf77.jpg" alt="Travel Jewelry">
+                </a>
+                <div class="product-info">
+                    <div class="product-title">Travel Jewelry Box</div>
+                    <div class="product-price">$24.99</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <a href="./Cart2.html">
+                    <img src="https://i.pinimg.com/736x/56/7c/df/567cdf0b80ac5672447a268c4f274924.jpg" alt="Bed Decor">
+                </a>
+                <div class="product-info">
+                    <div class="product-title">Bohemian Bed Decor</div>
+                    <div class="product-price">$39.50</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <a href="./Cart3.html">
+                    <img src="https://i.pinimg.com/736x/32/dd/51/32dd51eeae3bb6509518ff3704d3a557.jpg" alt="LED UV Light">
+                </a>
+                <div class="product-info">
+                    <div class="product-title">LED UV Black Light</div>
+                    <div class="product-price">$18.75</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <a href="./Cart4.html">
+                    <img src="https://i.pinimg.com/736x/38/c1/bd/38c1bd763bb392b498173910d6d2bb14.jpg" alt="Moon Gift">
+                </a>
+                <div class="product-info">
+                    <div class="product-title">Personalized Moon Gift</div>
+                    <div class="product-price">$32.00</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Featured Categories -->
+        <h2 class="section-title">Featured Categories</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/e0/d7/59/e0d759981a570166b0d766a8c86a1d80.jpg" alt="Necklaces">
+                <div class="product-info">
+                    <div class="product-title">Handmade Necklaces</div>
+                    <div class="product-price">From $12.99</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/c1/e2/0e/c1e20ee4131c39c0c80e59e3bfa72d27.jpg" alt="Digital Prints">
+                <div class="product-info">
+                    <div class="product-title">Digital Art Prints</div>
+                    <div class="product-price">From $5.99</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/df/bc/d1/dfbcd1fa38de18309820e91d2d098e99.jpg" alt="Stickers">
+                <div class="product-info">
+                    <div class="product-title">Vinyl Stickers</div>
+                    <div class="product-price">From $3.50</div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/aa/27/2f/aa272f51ad21df6489ba73d75a74798a.jpg" alt="Wall Decor">
+                <div class="product-info">
+                    <div class="product-title">Wall Art Decor</div>
+                    <div class="product-price">From $19.99</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Featured Deals -->
+        <section class="featured-deals">
+            <h2 class="section-title" style="color: #222;">Shop Extraordinary Items at Special Prices</h2>
+            
+            <div class="deal-items">
+                <div class="deal-card">
+                    <img src="https://i.etsystatic.com/18708734/r/il/b6051e/5204985165/il_1588xN.5204985165_46l8.jpg" alt="Storage & Organization">
+                    <div class="product-info">
+                        <div class="product-title">Storage & Organization</div>
+                        <div class="product-price"><span style="text-decoration: line-through; color: #888; font-size: 14px;">$45.00</span> $36.00</div>
+                    </div>
+                </div>
+                
+                <div class="deal-card">
+                    <img src="https://i.etsystatic.com/18112626/r/il/9299a8/5859510660/il_1588xN.5859510660_o2hh.jpg" alt="Self Care Gifts">
+                    <div class="product-info">
+                        <div class="product-title">Self Care Gift Set</div>
+                        <div class="product-price"><span style="text-decoration: line-through; color: #888; font-size: 14px;">$28.00</span> $22.40</div>
+                    </div>
+                </div>
+                
+                <div class="deal-card">
+                    <img src="https://i.etsystatic.com/5683593/r/il/e7dae1/3720042583/il_1588xN.3720042583_h34m.jpg" alt="Home Accents">
+                    <div class="product-info">
+                        <div class="product-title">Home Accents</div>
+                        <div class="product-price"><span style="text-decoration: line-through; color: #888; font-size: 14px;">$65.00</span> $52.00</div>
+                    </div>
+                </div>
+                
+                <div class="deal-card">
+                    <img src="https://i.etsystatic.com/8595828/r/il/730548/5814999752/il_1588xN.5814999752_oloy.jpg" alt="Name Necklaces">
+                    <div class="product-info">
+                        <div class="product-title">Personalized Name Necklace</div>
+                        <div class="product-price"><span style="text-decoration: line-through; color: #888; font-size: 14px;">$38.00</span> $30.40</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Promotional Banner -->
+        <div style="margin: 40px 0; border-radius: 10px; overflow: hidden;">
+            <img src="https://cdn.wedevs.com/uploads/2023/11/wedevs-summer-deals.png" alt="Summer Deals" style="width: 100%; height: auto;">
+        </div>
+        
+        <!-- Additional Info -->
+        <div style="background: white; padding: 25px; border-radius: 10px; margin: 40px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <h3 style="color: #f1641e; margin-bottom: 15px;">Why Shop on Etsy?</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div>
+                    <h4><i class="fas fa-hand-sparkles" style="color: #f1641e;"></i> Handmade with Love</h4>
+                    <p>Every item is crafted with care by talented artisans around the world.</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-shipping-fast" style="color: #f1641e;"></i> Fast & Reliable Shipping</h4>
+                    <p>Most orders ship within 1-3 business days with tracking available.</p>
+                </div>
+                <div>
+                    <h4><i class="fas fa-shield-alt" style="color: #f1641e;"></i> Buyer Protection</h4>
+                    <p>Your purchase is protected by Etsy's comprehensive buyer protection policy.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">Gift Ideas</a></li>
+                        <li><a href="#">Home Decor</a></li>
+                        <li><a href="#">Jewelry</a></li>
+                        <li><a href="#">Clothing</a></li>
+                        <li><a href="#">Wedding</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Sell on Etsy</h3>
+                    <ul>
+                        <li><a href="#">Sell on Etsy</a></li>
+                        <li><a href="#">Seller Handbook</a></li>
+                        <li><a href="#">Etsy Fees</a></li>
+                        <li><a href="#">Community Forums</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Etsy</h3>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Investors</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Etsy, Inc. All rights reserved.</p>
+                <p style="margin-top: 10px;">
+                    <i class="fab fa-facebook" style="margin: 0 10px; cursor: pointer;"></i>
+                    <i class="fab fa-instagram" style="margin: 0 10px; cursor: pointer;"></i>
+                    <i class="fab fa-pinterest" style="margin: 0 10px; cursor: pointer;"></i>
+                    <i class="fab fa-twitter" style="margin: 0 10px; cursor: pointer;"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="thankYouAudio" src="./Audios/mixkit-female-says-thank-you-380.wav"></audio>
+    
+    <script>
+        // Simple script to play audio when user adds to cart (simulated)
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a')) {
+                    const audio = document.getElementById('thankYouAudio');
+                    audio.currentTime = 0;
+                    audio.play();
+                    
+                    // Update cart count
+                    const cartCount = document.querySelector('.cart-count');
+                    cartCount.textContent = parseInt(cartCount.textContent) + 1;
+                    
+                    // Show a simple notification
+                    const notification = document.createElement('div');
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background-color: #4CAF50;
+                        color: white;
+                        padding: 15px;
+                        border-radius: 5px;
+                        z-index: 1000;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    `;
+                    notification.textContent = 'Item added to cart!';
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 3000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
